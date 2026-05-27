@@ -78,7 +78,7 @@ Representa el origen de la leche en las zonas rurales (Punjab, UP, Haryana).
 
 ---
 
-### 2. 🚛 Agente Distribuidor Principal (Centro de Transporte)
+### 2. 🚛 Centro de distribucion principal
 Agente crítico para el mantenimiento de la cadena de frío. Transporta la leche hacia los distribuidores locales.
 
 **Estados:**
