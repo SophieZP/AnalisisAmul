@@ -1,18 +1,11 @@
 <div align="center">
 
-<img 
-  src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Amul_logo.svg"
-  width="140"
-  alt="AMUL Logo"
-/>
+<img src="resources/imagenes/amul.png" width="140" alt="AMUL Logo"/>
 
 # Simulación AMUL  
 ## Optimización de la Cadena de Suministro Lácteo
 
-### Proyecto Final · Análisis y Diseño de Sistemas  
-Universidad Distrital Francisco José de Caldas · Mayo 2026
-
-<br>
+</div>
 
 <img src="https://img.shields.io/badge/Plataforma-NetLogo-4CAF50?style=for-the-badge" alt="NetLogo"/>
 <img src="https://img.shields.io/badge/Paradigma-ABM%20%2F%20MOBA-2196F3?style=for-the-badge" alt="ABM"/>
