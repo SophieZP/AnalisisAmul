@@ -535,7 +535,7 @@ Al finalizar la simulación se pueden extraer los siguientes indicadores:
 </p>
 <h2>2. Diagrama de Secuencia</h2>
 <p align="center">
-  <img src="docs/diagramas/diagrama_secuencia.png" width="600">
+  <img src="docs/diagramas/DIAGRAMA DE SECUENCIA.png" width="600">
 </p>
 <h2>3. Diagrama de Red Geografica</h2>
 <p align="center">
