@@ -1,21 +1,30 @@
 <div align="center">
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Amul_logo.svg/320px-Amul_logo.svg.png" width="120" alt="AMUL Logo"/>
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Amul_logo.svg/320px-Amul_logo.svg.png" width="140" alt="AMUL Logo"/>
 
-# 🥛 Simulación AMUL — Optimización de Cadena de Suministro Lácteo
+# Simulación AMUL  
+## Optimización de la Cadena de Suministro Lácteo
 
-**Proyecto Final · Análisis y Diseño de Sistemas**  
-Universidad Distrital Francisco José De Caldas · Mayo 2026
+### Proyecto Final · Análisis y Diseño de Sistemas  
+Universidad Distrital Francisco José de Caldas · Mayo 2026
 
-![NetLogo](https://img.shields.io/badge/Plataforma-NetLogo-4CAF50?style=flat-square)
-![ABM](https://img.shields.io/badge/Paradigma-ABM%20%2F%20MOBA-2196F3?style=flat-square)
-![Agentes](https://img.shields.io/badge/Agentes-6%20tipos-FF9800?style=flat-square)
-![Calidad](https://img.shields.io/badge/Calidad%20inicial-95%25-brightgreen?style=flat-square)
-![Tiempo](https://img.shields.io/badge/Tiempo%20límite-32%20horas-red?style=flat-square)
+<br>
+
+<img src="https://img.shields.io/badge/Plataforma-NetLogo-4CAF50?style=for-the-badge" alt="NetLogo"/>
+<img src="https://img.shields.io/badge/Paradigma-ABM%20%2F%20MOBA-2196F3?style=for-the-badge" alt="ABM"/>
+<img src="https://img.shields.io/badge/Agentes-6%20Tipos-FF9800?style=for-the-badge" alt="Agentes"/>
+<img src="https://img.shields.io/badge/Calidad%20Inicial-95%25-brightgreen?style=for-the-badge" alt="Calidad"/>
+<img src="https://img.shields.io/badge/Tiempo%20Límite-32%20Horas-red?style=for-the-badge" alt="Tiempo"/>
+
+<br><br>
+
+> Modelo basado en agentes para analizar eficiencia, calidad y tiempos  
+> dentro de una red cooperativa de distribución láctea inspirada en AMUL.
 
 </div>
 
 ---
+
 
 ## 👥 Equipo
 
