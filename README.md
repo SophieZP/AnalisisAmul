@@ -307,7 +307,7 @@ Al finalizar la simulación se pueden extraer los siguientes indicadores:
 <p align="center">
   <img src="docs/diagramas/red-geografica.png" width="600">
 </p>
-<h2>4. Diagrama de Estados Global //revision</h2>
+<h2>4. Diagrama de Estados Global</h2>
 <p align="center">
   <img src="docs/diagramas/mermaid-diagram(1).png" width="600">
 </p>
