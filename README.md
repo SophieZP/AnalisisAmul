@@ -163,29 +163,6 @@ Representa la unidad de leche que viaja a través de la cadena. No toma decision
 | `estado` | Estado actual: en tránsito, aceptado, rechazado |
 | `destino` | Nodo destino asignado en la red |
 
-**Ejemplo de uso en simulación (NetLogo):**
-```netlogo
-; Productor crea el lote
-create-lotes 1 [
-  set calidad 95
-  set temperatura 4
-  set tiempo-total 0
-]
-
-; Vehículo carga el lote
-set carga one-of lotes
-
-; Vehículo avanza y el lote acumula tiempo
-ask carga [
-  set tiempo-total tiempo-total + 1
-]
-
-; Distribuidor verifica calidad
-if calidad < 85 [
-  set estado "rechazado"
-]
-```
-
 ---
 
 ### 6. 🚐 Agente Vehículo
