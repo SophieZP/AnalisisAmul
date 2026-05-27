@@ -313,7 +313,7 @@ Al finalizar la simulación se pueden extraer los siguientes indicadores:
 </p>
 <h2>5. Prueba Ejecución NETLOGO</h2>
 <p align="center" >
-  <img src="docs/diagramas/Pruba de Funcionamiento.jpg" width="600>
+  <img src="docs/diagramas/Prueba de Funcionamiento.jpg" width="600>
 </p>
 
 ---
