@@ -297,7 +297,7 @@ Al finalizar la simulación se pueden extraer los siguientes indicadores:
 
 <h2>1. Diagrama de Estados</h2>
 <p align="center">
-  <img src="docs/diagramas/Estados.png" width="600">
+  <img src="docs/diagramas/Estados.jpg" width="800">
 </p>
 <h2>2. Diagrama de Secuencia</h2>
 <p align="center">
@@ -309,7 +309,7 @@ Al finalizar la simulación se pueden extraer los siguientes indicadores:
 </p>
 <h2>4. Diagrama de Estados Global</h2>
 <p align="center">
-  <img src="docs/diagramas/Global.png" width="600">
+  <img src="docs/diagramas/Global.jpg" width="600">
 </p>
 
 ---
