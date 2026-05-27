@@ -295,15 +295,22 @@ Al finalizar la simulación se pueden extraer los siguientes indicadores:
 
 ---
 
-## Diagramas
-
-### 1. Diagrama de Estados
-
-### 2. Diagrama de Secuencia
-
-### 3. Diagrama de Red Geográfica
-
-### 4. Diagrama de Estados Global
+<h2>1. Diagrama de Estados</h2>
+<p align="center">
+  <img src="docs/diagramas/Estados.png" width="600">
+</p>
+<h2>2. Diagrama de Secuencia</h2>
+<p align="center">
+  <img src="docs/diagramas/DIAGRAMA DE SECUENCIA.png" width="600">
+</p>
+<h2>3. Diagrama de Red Geografica</h2>
+<p align="center">
+  <img src="docs/diagramas/red-geografica.png" width="600">
+</p>
+<h2>4. Diagrama de Estados Global</h2>
+<p align="center">
+  <img src="docs/diagramas/Global.png" width="600">
+</p>
 
 ---
 
