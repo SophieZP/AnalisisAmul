@@ -39,7 +39,7 @@ Diseñar y ejecutar una simulación basada en agentes que permita identificar cu
 
 ## 🏗️ Arquitectura del Sistema
 
-El sistema está compuesto por **5 tipos de agentes** que interactúan en un mapa geográfico abstracto inspirado en la red logística real de AMUL en India.
+El sistema está compuesto por **6 tipos de agentes** que interactúan en un mapa geográfico abstracto inspirado en la red logística real de AMUL en India.
 
 ```
 Productores → Centros de Recolección → Distribuidor Principal (Delhi) → Distribuidores Locales → Tiendas Finales
@@ -78,7 +78,7 @@ Representa el origen de la leche en las zonas rurales (Punjab, UP, Haryana).
 
 ---
 
-### 2. 🚛 Centro de distribucion principal
+### 2. 🚛 Centro de Distribución Principal
 Agente crítico para el mantenimiento de la cadena de frío. Transporta la leche hacia los distribuidores locales.
 
 **Estados:**
@@ -150,6 +150,66 @@ Punto de consumo final. Agente "sumidero" donde termina el proceso y se miden lo
 
 ---
 
+### 5. 📦 Agente Lote
+Representa la unidad de leche que viaja a través de la cadena. No toma decisiones: es el objeto que los demás agentes crean, transportan y evalúan.
+
+**Atributos:**
+
+| Atributo | Descripción |
+|---|---|
+| `calidad` | Porcentaje de calidad del producto (inicia en 95%) |
+| `temperatura` | Temperatura actual del lote (inicia en 4°C) |
+| `tiempo-total` | Horas acumuladas desde la producción |
+| `estado` | Estado actual: en tránsito, aceptado, rechazado |
+| `destino` | Nodo destino asignado en la red |
+
+**Ejemplo de uso en simulación (NetLogo):**
+```netlogo
+; Productor crea el lote
+create-lotes 1 [
+  set calidad 95
+  set temperatura 4
+  set tiempo-total 0
+]
+
+; Vehículo carga el lote
+set carga one-of lotes
+
+; Vehículo avanza y el lote acumula tiempo
+ask carga [
+  set tiempo-total tiempo-total + 1
+]
+
+; Distribuidor verifica calidad
+if calidad < 85 [
+  set estado "rechazado"
+]
+```
+
+---
+
+### 6. 🚐 Agente Vehículo
+Transporta los lotes entre nodos de la red. Su comportamiento está definido por su estado y el lote que carga.
+
+**Atributos:**
+
+| Atributo | Descripción |
+|---|---|
+| `estado` | `inactivo` o `en-recorrido` |
+| `carga` | Referencia al lote que transporta |
+| `destino` | Nodo destino actual |
+
+**Declaración en NetLogo:**
+```netlogo
+breed [lotes lote]
+lotes-own [ calidad temperatura tiempo-total estado destino ]
+
+breed [vehiculos vehiculo]
+vehiculos-own [ estado carga destino ]
+```
+
+---
+
 ## 📏 Métricas de Éxito y Fallo
 
 | Resultado | Condición |
@@ -168,20 +228,11 @@ El "mundo" de la simulación define las restricciones espaciales y temporales do
 
 ### Geografía de la red AMUL
 
-```
-Zona Rural (Productores) ──[1–4 h]──► Centros de Recolección
-                                              │
-                                       [4–6 h] (Ruta principal)
-                                              │
-                                              ▼
-                                    Distribuidor Delhi
-                                              │
-                               ┌─────────────┼─────────────┐
-                           [1–5 h]        [1–5 h]        [1–5 h]
-                               │              │              │
-                             Noida        Gurgaon        Faridabad
-                          (Tienda Final) (Tienda Final) (Tienda Final)
-```
+| Tramo | Tiempo estimado |
+|---|---|
+| Zona Rural → Centro de Recolección | 1 – 4 horas |
+| Centro de Recolección → Distribuidor Delhi | 4 – 6 horas |
+| Distribuidor Delhi → Tiendas (Noida, Gurgaon, Faridabad) | 1 – 5 horas |
 
 ### Reglas de conectividad
 - Los agentes solo se mueven a través de los nodos definidos en la red.
@@ -191,28 +242,21 @@ Zona Rural (Productores) ──[1–4 h]──► Centros de Recolección
 
 ## 📊 Diagramas del Sistema
 
-### Flujo de Información entre Agentes (Secuencia simplificada)
+> Los diagramas se encuentran como imágenes en la carpeta `docs/diagramas/`:
 
-```
-Productor         Camión (Dist. Principal)    Dist. Local       Tienda Final
-    │                        │                      │                  │
-    │── Lote (95%, 4°C) ───►│                      │                  │
-    │                        │── Tránsito (4-6h) ──►│                  │
-    │                        │   [Degradación]       │                  │
-    │                        │                  Control Calidad         │
-    │                        │                  ≥85% ─────────────────►│
-    │◄── Retroalimentación ──│                  <85% → Rechazado       │
-    │   (si lote rechazado)  │                      │                  │
-    │                        │                      │── Despacho ─────►│
-    │                        │                      │                  │
-    │                        │                      │            Métricas Finales
-```
+| Diagrama | Archivo |
+|---|---|
+| Red Geográfica AMUL en India | `docs/diagramas/red_geografica.png` |
+| Flujo de Información entre Agentes (Secuencia) | `docs/diagramas/diagrama_secuencia.png` |
+| Modelos de Estado por Agente | `docs/diagramas/modelos_estado.png` |
+| Diagrama Global del Sistema | `docs/diagramas/diagrama_global.png` |
 
 ---
 
 ## ⚙️ Tecnología y Herramientas
 
 - **Paradigma:** Simulación Basada en Agentes (ABM — Agent-Based Modeling)
+- **Plataforma:** NetLogo
 - **Enfoque:** MOBA (Multi-Object Based Architecture)
 - **Metodología:** Análisis y Diseño de Sistemas
 
@@ -223,41 +267,32 @@ Productor         Camión (Dist. Principal)    Dist. Local       Tienda Final
 ```
 AMUL_MOBA/
 │
-├── README.md                   # Este archivo
+├── README.md                        # Este archivo
 ├── docs/
-│   ├── AMUL_MOBA.docx          # Documento base del proyecto
-│   └── diagramas/              # Diagramas de secuencia y estados
+│   ├── AMUL_MOBA.docx               # Documento base del proyecto
+│   └── diagramas/
+│       ├── red_geografica.png
+│       ├── diagrama_secuencia.png
+│       ├── modelos_estado.png
+│       └── diagrama_global.png
 │
-├── src/
-│   ├── agentes/
-│   │   ├── productor.py        # Agente Productor
-│   │   ├── camion.py           # Agente Distribuidor Principal
-│   │   ├── distribuidor.py     # Agente Distribuidor Local
-│   │   └── tienda.py           # Agente Tienda Final
-│   ├── mundo/
-│   │   ├── mapa.py             # Red geográfica AMUL
-│   │   └── reglas.py           # Reglas del entorno
-│   └── main.py                 # Punto de entrada de la simulación
+├── simulacion/
+│   └── AMUL_MOBA.nlogo              # Modelo principal en NetLogo
 │
 └── resultados/
-    └── metricas.csv            # Resultados de ejecución
+    └── metricas.csv                 # Resultados de ejecución
 ```
 
 ---
 
 ## 🚀 Cómo Ejecutar la Simulación
 
-```bash
-# Clonar el repositorio
-git clone https://github.com/usuario/AMUL_MOBA.git
-cd AMUL_MOBA
-
-# Instalar dependencias
-pip install -r requirements.txt
-
-# Ejecutar la simulación
-python src/main.py
-```
+1. Descargar e instalar **[NetLogo](https://ccl.northwestern.edu/netlogo/)**.
+2. Abrir el archivo `simulacion/AMUL_MOBA.nlogo`.
+3. Configurar los parámetros iniciales en la interfaz (número de productores, velocidad de camiones, etc.).
+4. Presionar **Setup** para inicializar el entorno.
+5. Presionar **Go** para correr la simulación.
+6. Observar las métricas en los monitores de calidad, tiempo y tasa de rechazo.
 
 ---
 
@@ -276,6 +311,7 @@ Al finalizar la simulación se generan los siguientes indicadores por cada lote 
 ## 📚 Referencias
 
 - Cooperativa AMUL — [amul.com](https://www.amul.com)
+- NetLogo — [ccl.northwestern.edu/netlogo](https://ccl.northwestern.edu/netlogo/)
 - Metodología de Simulación Basada en Agentes (ABM)
 - Cadena de frío en productos lácteos — FAO / OMS
 
