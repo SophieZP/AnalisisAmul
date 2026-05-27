@@ -1,8 +1,10 @@
 <div align="center">
 
-<p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Amul_logo.svg" width="140">
-</p>
+<img 
+  src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Amul_logo.svg"
+  width="140"
+  alt="AMUL Logo"
+/>
 
 # Simulación AMUL  
 ## Optimización de la Cadena de Suministro Lácteo
