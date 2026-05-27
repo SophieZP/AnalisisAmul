@@ -2,7 +2,7 @@
 
 <img src="resources/imagenes/amul.png" width="100%" style="max-width: 800px;" alt="AMUL Header"/>
 
-# 🥛 Simulación AMUL — Optimización de Cadena de Suministro Lácteo
+# Simulación AMUL — Optimización de Cadena de Suministro Lácteo
 
 **Proyecto Final · Análisis y Diseño de Sistemas**  
 Universidad Distrital Francisco José De Caldas · Mayo 2026
