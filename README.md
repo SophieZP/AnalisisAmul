@@ -6,12 +6,13 @@
 
 **Proyecto Final · Análisis y Diseño de Sistemas**  
 Universidad Distrital Francisco José De Caldas · Mayo 2026
+
 </div>
 
 <div align="center">
   <img src="https://img.shields.io/badge/Plataforma-NetLogo-4CAF50?style=flat-square" alt="NetLogo"/>
   <img src="https://img.shields.io/badge/Paradigma-ABM%20%2F%20MOBA-2196F3?style=flat-square" alt="ABM"/>
-  <img src="https://img.shields.io/badge/Agentes-6%20tipos-FF9800?style=flat-square" alt="Agentes"/>
+  <img src="https://img.shields.io/badge/Agentes-5%20tipos-FF9800?style=flat-square" alt="Agentes"/>
   <img src="https://img.shields.io/badge/Calidad%20inicial-95%25-brightgreen?style=flat-square" alt="Calidad"/>
   <img src="https://img.shields.io/badge/Tiempo%20límite-32%20horas-red?style=flat-square" alt="Tiempo"/>
 </div>
@@ -36,13 +37,9 @@ Universidad Distrital Francisco José De Caldas · Mayo 2026
 
 ## 📌 Descripción del Proyecto
 
-<img align="right" src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=800&q=80" width="250" style="border-radius: 8px; margin-left: 15px; margin-bottom: 10px;" alt="Producción láctea rural"/>
-
 Este proyecto implementa una **simulación multi-agente (MOBA)** del proceso de transporte y distribución de leche dentro de la cadena de suministro de **AMUL**, una de las cooperativas lácteas más grandes del mundo, con sede en India.
 
-La simulación modela el recorrido del producto desde las zonas rurales de producción hasta las tiendas finales de consumo, monitoreando en tiempo real variables críticas como **temperatura**, **calidad del producto** y **tiempos de entrega**.
-
-<br style="clear: both;" />
+La simulación modela el recorrido del producto desde las zonas rurales de producción (**Punjab**) hasta las tiendas finales de consumo (**Noida, B y C**), pasando por un distribuidor principal (**Delhi**). En tiempo real se monitorizan variables críticas como **calidad del producto**, **temperatura** y **tiempos de entrega**, permitiendo identificar cuellos de botella y puntos de degradación en la cadena de frío.
 
 ---
 
@@ -64,194 +61,181 @@ Diseñar y ejecutar una simulación basada en agentes que permita identificar cu
 
 ## 🏗️ Arquitectura del Sistema
 
-<img align="right" src="https://images.unsplash.com/photo-1581091012184-7cd5ef15b8f5?w=800&q=80" width="250" style="border-radius: 8px; margin-left: 15px; margin-bottom: 10px;" alt="Transporte refrigerado de leche"/>
-
-El sistema está compuesto por **6 tipos de agentes** que interactúan en un mapa geográfico abstracto inspirado en la red logística real de AMUL en India.
+El sistema está compuesto por **5 tipos de agentes** (`breeds`) que interactúan en un entorno geográfico abstracto inspirado en la red logística real de AMUL en India.
 
 <div align="center">
 
-```text
-🏡 Productores → 📦 Centros de Recolección → 🏭 Distribuidor Principal (Delhi) → 🏬 Distribuidores Locales → 🏪 Tiendas Finales
+```
+🏡 Productores (Punjab / b / c)
+        ↓
+🚛 Vehículos (Camiones Cisterna)
+        ↓
+🏭 Distribuidor Principal (Delhi)
+        ↓
+🚛 Vehículos (Camiones Cisterna)
+        ↓
+🏪 Tiendas Finales (Noida / B / C)
 ```
 
 </div>
 
-<br style="clear: both;" />
-
-### Relaciones principales
-
-- **Productores** → Son la fuente de recolección local de leche.
-- **Rutas de Camiones** → Transportan los productos lácteos entre nodos.
-- **Distribuidores / Cooperativas** → Verifican la calidad del producto y organizan las rutas de transporte.
+El flujo es **unidireccional**: los lotes de leche nacen en los productores, son recogidos por los camiones cisterna, pasan por el distribuidor principal para control de calidad y almacenamiento, y finalmente se despachan a las tiendas finales.
 
 ---
 
 ## 🤖 Agentes del Sistema
 
-### 1. 🏡 Agente Productor
+### 1. 🏡 Agente `productor`
 
-Representa el origen de la leche en las zonas rurales (Punjab, UP, Haryana).
+Representa el origen de la leche en las zonas rurales. La simulación incluye **3 productores** ubicados en distintas coordenadas del entorno (Punjab, b y c).
 
-<div align="center">
+| Variable | Descripción |
+|:---|:---|
+| `tiene-lote?` | Indica si el productor ya tiene un lote activo esperando ser recogido (`true` / `false`) |
 
-| Estado | Descripción |
-|:---:|:---|
-| `Inactivo` | Esperando el siguiente ciclo de producción |
-| `Produciendo` | Generando el lote (Calidad = 95%, Temperatura = 4°C) |
-| `Listo para Despacho` | Lote en centro de recolección esperando transporte |
-
-</div>
-
-**Transiciones:**
-- `Inactivo → Produciendo`: Disparado por el reloj del sistema.
-- `Produciendo → Listo para Despacho`: Al finalizar el proceso de ordeño y enfriamiento inicial.
-- `Listo para Despacho → Inactivo`: Cuando un camión recoge el lote.
-
-**Reglas:**
-- Genera lotes de leche al inicio de la simulación o en intervalos definidos.
-- Atributos iniciales del lote: **Temperatura = 4°C**, **Calidad = 95%**.
-- Transfiere la propiedad del lote al camión cuando el Distribuidor Distrital llega al centro de recolección.
+**Comportamiento:**
+- Si `tiene-lote? = false`, genera un nuevo lote (`hatch-lotes`) con calidad inicial de **95%** y temperatura de **4°C**.
+- Una vez creado el lote, `tiene-lote?` cambia a `true` hasta que un camión lo recoja, momento en que vuelve a `false`.
+- El destino inicial de cada lote creado siempre es el **Distribuidor Principal (Delhi)**.
 
 ---
 
-### 2. 🚛 Centro de Distribución Principal
+### 2. 🚛 Agente `vehiculo`
 
-Agente crítico para el mantenimiento de la cadena de frío. Transporta la leche hacia los distribuidores locales.
+Representa los camiones cisterna refrigerados que transportan los lotes entre los nodos de la red. La simulación inicializa **3 vehículos**.
 
-<div align="center">
+| Variable | Descripción |
+|:---|:---|
+| `lote-cargado` | Referencia al lote (`turtle`) que transporta actualmente. Valor `nobody` si está vacío |
+| `estado-camion` | Estado actual: `"Esperando Carga"`, `"En Transito"` o `"En Alerta"` |
 
-| Estado | Descripción |
-|:---:|:---|
-| `Esperando Carga` | Estacionado en el centro de recolección |
-| `En Tránsito` | Viajando hacia el distribuidor (se aplica degradación de calidad) |
-| `En Alerta` | Temperatura > 4°C o tiempo excede el límite |
-| `Entregando` | Descargando en el Distribuidor de Delhi |
+**Comportamiento (prioridades de movimiento):**
 
-</div>
+1. **Si está vacío → Prioridad 1:** Busca lotes con estado `"Despachado"` en el Centro y se dirige a recogerlos.
+2. **Si está vacío → Prioridad 2:** Si no hay lotes despachados, busca lotes con estado `"Creado"` en los productores.
+3. **Si está cargado:** Se dirige al destino asignado al lote (`destino`). Al llegar:
+   - Si el destino es un **Centro**: descarga el lote para control de calidad.
+   - Si el destino es una **Tienda**: descarga el lote y registra el resultado final (éxito o fallo).
 
-**Reglas:**
-- Se desplaza a velocidad constante de **50–60 km/h**.
-- **Degradación Normal:** Por cada hora de trayecto, la calidad disminuye levemente.
-- **Degradación en Alerta:** Si el transporte excede las 8 horas o la temperatura sube de 4°C, la calidad se degrada entre un **2% y 10%**.
-
----
-
-### 3. 🏭 Agente Distribuidor Local
-
-Nodo de distribución regional que asigna rutas hacia las tiendas finales.
-
-<div align="center">
-
-| Estado | Descripción |
-|:---:|:---|
-| `Recepción` | Momento de llegada del camión |
-| `Control de Calidad` | Evaluación de parámetros (umbral: Calidad ≥ 85%) |
-| `Almacenamiento` | Espera logística de 4–12 horas |
-| `Despacho` | Envío a tiendas finales |
-| `Rechazado` | Estado final para lotes que fallaron el control |
-
-</div>
-
-**Reglas:**
-- `SI Calidad < 85%` → Lote marcado como **"Rechazado"** (retroalimentación negativa al productor).
-- `SI Calidad ≥ 85%` → Lote aceptado para almacenamiento.
-- Durante el almacenamiento (4–12 horas), la calidad puede disminuir entre **1% y 3%**.
-- Asigna rutas a Noida, Gurgaon y Faridabad según demanda.
+El camión se mueve a una velocidad constante definida por el parámetro `velocidad-vehiculo`.
 
 ---
 
-### 4. 🏪 Agente Tienda Final
+### 3. 🏭 Agente `centro`
 
-Punto de consumo final. Agente "sumidero" donde termina el proceso y se miden los resultados del sistema.
+Nodo central de distribución y control de calidad. Representa el **Distribuidor Principal de Delhi**. Solo existe **1 centro** en la simulación.
 
-| Estado | Descripción |
-|:---:|:---|
-| `Esperando Stock` | Inventario bajo o sin disponibilidad de producto |
-| `Recibiendo` | Recepción del lote y validación de métricas |
-| `Venta / Exhibición` | Producto aprobado y disponible para el consumidor |
-
-<br style="clear: both;" />
-
-**Reglas:**
-- Verifica que el lote mantenga: `calidad >= 85`, `temperatura <= 8°C`, `tiempo-total < 32 horas`.
-- Calcula indicadores finales: disponibilidad, lotes aceptados/rechazados, tiempo promedio, pérdida de calidad.
-- Mantiene una disponibilidad de inventario superior al **95%**.
+**Comportamiento (lógica aplicada sobre los lotes al llegar):**
+- `SI calidad < calidad-minima` → El lote se **rechaza** (`rechazados + 1`) y se elimina del sistema (`die`).
+- `SI calidad >= calidad-minima` → El lote es aceptado y pasa a estado `"En Centro"` para almacenamiento.
+- Durante el almacenamiento, el lote permanece entre **4 y 12 horas** (definido por `tiempo-almacen`, aleatorio por lote), con una degradación de calidad por hora definida por `degradacion-almacen`.
+- Al cumplir el tiempo de almacenamiento, el lote pasa a estado `"Despachado"` y se le asigna una tienda de destino aleatoria.
 
 ---
 
-### 5. 📦 Agente Lote
+### 4. 🏪 Agente `tienda`
 
-Representa la unidad de leche que se desplaza a través de toda la cadena de suministro.
+Punto de consumo final. Agente "sumidero" donde termina el ciclo del lote y se evalúan los resultados. La simulación inicializa **3 tiendas** (Noida, B y C).
 
-<div align="center">
+**Comportamiento (evaluación al recibir un lote):**
 
-| Atributo | Descripción |
-|:---:|:---|
-| `calidad` | Porcentaje de calidad del producto |
-| `temperatura` | Temperatura actual del lote |
-| `tiempo-total` | Tiempo acumulado desde la producción |
-| `estado` | Estado actual: en tránsito, aceptado o rechazado |
-| `destino` | Nodo destino asignado dentro de la red logística |
+| Condición | Resultado |
+|:---:|:---:|
+| `tiempo-total < 32` **Y** `calidad >= calidad-final` | ✅ `exitosos + 1` |
+| `tiempo-total >= 32` **O** `calidad < calidad-final` | ❌ `fallidos + 1` |
 
-</div>
-
-**Reglas de degradación:**
-- Si la temperatura supera el límite permitido, la calidad disminuye progresivamente.
-- Si el tiempo total excede las 32 horas, el lote puede ser rechazado automáticamente.
-- Cada transición entre agentes incrementa `tiempo-total`.
+Tras la evaluación, el lote se elimina del sistema (`die`).
 
 ---
 
-### 6. 🚐 Agente Vehículo
+### 5. 📦 Agente `lote`
 
-Transporta los lotes entre los diferentes nodos de la cadena logística.
+Representa la unidad de leche en tránsito. Es el agente central de la simulación: nace en un productor y muere al llegar a una tienda o ser rechazado en el centro.
 
-<div align="center">
+| Variable | Valor inicial | Descripción |
+|:---|:---:|:---|
+| `calidad` | 95% | Porcentaje de calidad del producto |
+| `temperatura` | 4°C | Temperatura de conservación |
+| `tiempo-total` | 0 | Horas acumuladas desde la producción |
+| `tiempo-almacenado` | 0 | Horas acumuladas dentro del Centro |
+| `estado` | `"Creado"` | Estado actual del lote en la cadena |
+| `destino` | Centro | Nodo destino asignado |
+| `productor-origen` | — | Referencia al productor que lo generó |
+| `meta-almacenado` | 4–12 h | Tiempo aleatorio de permanencia en el Centro |
 
-| Estado | Descripción |
-|:---:|:---|
-| `inactivo` | Disponible sin carga asignada |
-| `en-recorrido` | Transportando un lote hacia un destino |
+**Estados posibles:** `"Creado"` → `"En Transito"` → `"En Centro"` → `"Despachado"` → `"En Transito"` → `"Entregado"` (o `"Rechazado"`)
 
-</div>
+**Reglas de degradación de calidad:**
 
-**Reglas:**
-- Solo puede transportar un lote a la vez.
-- Mientras está en recorrido: aumenta `tiempo-total` y puede modificar la temperatura por fallos logísticos.
-- Al llegar al destino: entrega el lote y cambia a estado `inactivo`.
+- **En tránsito (normal):** `calidad = calidad - (degradacion-frio × temperatura-ambiente / 100)`
+- **En tránsito (alerta):** Si `temperatura-ruta > 4°C`, la degradación sube a `degradacion-alerta` (entre 2% y 10%) y el lote se muestra en rojo.
+- **En almacenamiento:** `calidad = calidad - degradacion-almacen` por cada hora en el centro.
+- La calidad nunca baja de 0.
 
 ---
 
-## 📏 Métricas de Éxito y Fallo
+## ⚙️ Parámetros Configurables (Sliders)
+
+| Parámetro | Descripción |
+|:---|:---|
+| `tiempo-maximo` | Duración total de la simulación en ticks (horas). Valor por defecto: **500** |
+| `degradacion-frio` | Tasa de degradación base durante el transporte refrigerado. Valor por defecto: **0.5** |
+| `temperatura-ambiente` | Temperatura ambiental exterior (°C). Valor por defecto: **25** |
+| `temperatura-ruta` | Temperatura del lote durante el trayecto (°C). Si supera 4°C, activa modo alerta. Valor por defecto: **2** |
+| `calidad-minima` | Umbral mínimo de calidad (%) para aceptar un lote en el Centro. Valor por defecto: **80** |
+| `velocidad-vehiculo` | Velocidad de desplazamiento de los camiones (unidades/tick). Valor por defecto: **1.5** |
+| `degradacion-alerta` | Degradación aplicada en modo alerta (temperatura > 4°C) |
+| `degradacion-almacen` | Degradación por hora durante el almacenamiento en el Centro |
+| `tiempo-almacen` | Tiempo de permanencia en el Centro (entre 4 y 12 horas, aleatorio por lote) |
+| `calidad-final` | Umbral mínimo de calidad (%) exigido en la tienda para contar como éxito |
+
+> **Nota:** `tiempo-maximo`, `degradacion-frio`, `temperatura-ambiente`, `temperatura-ruta`, `calidad-minima` y `velocidad-vehiculo` tienen valores por defecto en el código y se sobreescriben automáticamente si se crean los sliders correspondientes en la interfaz de NetLogo.
+
+---
+
+## 📏 Métricas Globales (Monitores)
+
+| Variable | Descripción |
+|:---|:---|
+| `rechazados` | Lotes rechazados en el Distribuidor por baja calidad |
+| `fallidos` | Lotes que llegaron a la tienda fuera de tiempo o con calidad insuficiente |
+| `exitosos` | Lotes entregados correctamente (`tiempo < 32 h` y `calidad >= calidad-final`) |
+| `tiempo-global` | Tick actual (hora de simulación) |
+| `count-lotes` | Número de lotes activos en el sistema en cada momento |
+
+---
+
+## 📏 Criterios de Éxito y Fallo
 
 <div align="center">
 
 | Resultado | Condición |
 |:---:|:---|
-| ✅ **Éxito** | Tiempo Total < 32 horas **Y** Calidad Final > 80% |
-| ❌ **Fallo** | Tiempo Total ≥ 32 horas **O** Calidad Final ≤ 80% |
+| ✅ **Éxito** | `tiempo-total < 32 horas` **Y** `calidad final >= calidad-final` |
+| ❌ **Fallo** | `tiempo-total >= 32 horas` **O** `calidad final < calidad-final` |
+| 🚫 **Rechazo** | `calidad < calidad-minima` al llegar al Distribuidor |
 
 </div>
 
 ---
 
-## 🗺️ Mapa y Entorno
+## 🗺️ Entorno de Simulación
 
 <div align="center">
 
-> **1 unidad de simulación = 1 hora real**
+> **1 tick = 1 hora real**
 
-| Tramo | Tiempo estimado |
+| Nodo | Coordenadas (x, y) |
 |:---|:---:|
-| Zona Rural → Centro de Recolección | 1 – 4 horas |
-| Centro de Recolección → Distribuidor Delhi | 4 – 6 horas |
-| Distribuidor Delhi → Tiendas (Noida, Gurgaon, Faridabad) | 1 – 5 horas |
+| Productor Punjab | (0, 15) |
+| Productor B | (-12, 15) |
+| Productor C | (4, 12) |
+| Distribuidor Principal (Delhi) | (0, 0) |
+| Tienda Noida | (0, -15) |
+| Tienda B | (-12, -15) |
+| Tienda C | (12, -15) |
 
 </div>
-
-**Reglas de conectividad:**
-- Los agentes solo se mueven a través de los nodos definidos en la red.
-- El flujo es unidireccional: **Productores → Recolección → Distribuidor → Tiendas**.
 
 ---
 
@@ -297,28 +281,26 @@ AMUL_MOBA/
 
 1. Descargar e instalar **[NetLogo](https://ccl.northwestern.edu/netlogo/)**.
 2. Abrir el archivo `simulacion/AMUL_MOBA.nlogo`.
-3. Configurar los parámetros iniciales en la interfaz (número de productores, velocidad de camiones, etc.).
-4. Presionar **Setup** para inicializar el entorno.
-5. Presionar **Go** para correr la simulación.
-6. Observar las métricas en los monitores de calidad, tiempo y tasa de rechazo.
+3. Crear los sliders en la interfaz para los parámetros configurables listados arriba (o usar los valores por defecto del código).
+4. Añadir monitores para las variables globales: `rechazados`, `fallidos`, `exitosos`, `tiempo-global`, `count-lotes`.
+5. Presionar **Setup** para inicializar el entorno y los agentes.
+6. Presionar **Go** (en modo *forever*) para correr la simulación.
+7. Observar en tiempo real la etiqueta de calidad sobre cada lote y los contadores en los monitores.
 
 ---
 
-## 📈 Resultados Esperados
+## 📈 Indicadores Generados
 
-Al finalizar la simulación se generan los siguientes indicadores por cada lote procesado:
-
-<div align="center">
+Al finalizar la simulación se pueden extraer los siguientes indicadores:
 
 | Indicador | Descripción |
 |:---|:---|
-| ⏱️ Tiempo total de tránsito | Horas desde productor hasta tienda |
+| ⏱️ Tiempo total de tránsito | Horas desde el productor hasta la tienda por lote |
 | 🧪 Calidad final del producto | Porcentaje al llegar a la tienda |
-| 🚫 Tasa de rechazo | Lotes rechazados en distribuidores locales |
-| 📦 Disponibilidad de inventario | Porcentaje de disponibilidad en tiendas finales |
-| 🌡️ Puntos críticos de degradación | Nodos con mayor pérdida en la cadena de frío |
-
-</div>
+| 🚫 Tasa de rechazo | Lotes rechazados en el Distribuidor sobre el total generado |
+| ✅ Tasa de éxito | Lotes exitosos sobre el total procesado |
+| ❌ Tasa de fallo | Lotes fallidos (tiempo o calidad) sobre el total entregado |
+| 🌡️ Puntos críticos de degradación | Tramos donde la calidad cae más según el modo de alerta |
 
 ---
 
