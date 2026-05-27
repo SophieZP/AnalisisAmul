@@ -21,17 +21,37 @@ Universidad Distrital Francisco José De Caldas · Mayo 2026
 
 ## 👥 Equipo
 
-<div align="center">
+<table align="center">
+  <thead>
+    <tr>
+      <th align="left">Nombre</th>
+      <th align="center">Código</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">Ana Sofía Villalobos Pérez</td>
+      <td align="center">20242020063</td>
+    </tr>
+    <tr>
+      <td align="left">William Stiven Rubio Gomez</td>
+      <td align="center">20242020066</td>
+    </tr>
+    <tr>
+      <td align="left">Stefany Daniela Morales Márquez</td>
+      <td align="center">20242020238</td>
+    </tr>
+    <tr>
+      <td align="left">Sofia Zambrano Paez</td>
+      <td align="center">20242020054</td>
+    </tr>
+    <tr>
+      <td align="left">Angel Andres Diaz Vergara</td>
+      <td align="center">20231020056</td>
+    </tr>
+  </tbody>
+</table>
 
-| Nombre | Código |
-|:---|:---:|
-| Ana Sofía Villalobos Pérez | 20242020063 |
-| William Stiven Rubio Gomez | 20242020066 |
-| Stefany Daniela Morales Márquez | 20242020238 |
-| Sofia Zambrano Paez | 20242020054 |
-| Angel Andres Diaz Vergara | 20231020056 |
-
-</div>
 
 ---
 
@@ -89,9 +109,21 @@ El flujo es **unidireccional**: los lotes de leche nacen en los productores, son
 
 Representa el origen de la leche en las zonas rurales. La simulación incluye **3 productores** ubicados en distintas coordenadas del entorno (Punjab, b y c).
 
-| Variable | Descripción |
-|:---|:---|
-| `tiene-lote?` | Indica si el productor ya tiene un lote activo esperando ser recogido (`true` / `false`) |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="left">Variable</th>
+      <th align="left">Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">`tiene-lote?`</td>
+      <td align="left">Indica si el productor ya tiene un lote activo esperando ser recogido (`true` / `false`)</td>
+    </tr>
+  </tbody>
+</table>
+
 
 **Comportamiento:**
 - Si `tiene-lote? = false`, genera un nuevo lote (`hatch-lotes`) con calidad inicial de **95%** y temperatura de **4°C**.
@@ -104,12 +136,27 @@ Representa el origen de la leche en las zonas rurales. La simulación incluye **
 
 Representa los camiones cisterna refrigerados que transportan los lotes entre los nodos de la red. La simulación inicializa **3 vehículos**.
 
-| Variable | Descripción |
-|:---|:---|
-| `lote-cargado` | Referencia al lote (`turtle`) que transporta actualmente. Valor `nobody` si está vacío |
-| `estado-camion` | Estado actual: `"Esperando Carga"`, `"En Transito"` o `"En Alerta"` |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="left">Variable</th>
+      <th align="left">Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">`lote-cargado`</td>
+      <td align="left">Referencia al lote (`turtle`) que transporta actualmente. Valor `nobody` si está vacío</td>
+    </tr>
+    <tr>
+      <td align="left">`estado-camion`</td>
+      <td align="left">Estado actual: `"Esperando Carga"`, `"En Transito"` o `"En Alerta"`</td>
+    </tr>
+  </tbody>
+</table>
 
-**Comportamiento (prioridades de movimiento):**
+
+**Reglas: (prioridades de movimiento):**
 
 1. **Si está vacío → Prioridad 1:** Busca lotes con estado `"Despachado"` en el Centro y se dirige a recogerlos.
 2. **Si está vacío → Prioridad 2:** Si no hay lotes despachados, busca lotes con estado `"Creado"` en los productores.
@@ -125,7 +172,7 @@ El camión se mueve a una velocidad constante definida por el parámetro `veloci
 
 Nodo central de distribución y control de calidad. Representa el **Distribuidor Principal de Delhi**. Solo existe **1 centro** en la simulación.
 
-**Comportamiento (lógica aplicada sobre los lotes al llegar):**
+**Reglas: (lógica aplicada sobre los lotes al llegar):**
 - `SI calidad < calidad-minima` → El lote se **rechaza** (`rechazados + 1`) y se elimina del sistema (`die`).
 - `SI calidad >= calidad-minima` → El lote es aceptado y pasa a estado `"En Centro"` para almacenamiento.
 - Durante el almacenamiento, el lote permanece entre **4 y 12 horas** (definido por `tiempo-almacen`, aleatorio por lote), con una degradación de calidad por hora definida por `degradacion-almacen`.
@@ -137,12 +184,27 @@ Nodo central de distribución y control de calidad. Representa el **Distribuidor
 
 Punto de consumo final. Agente "sumidero" donde termina el ciclo del lote y se evalúan los resultados. La simulación inicializa **3 tiendas** (Noida, B y C).
 
-**Comportamiento (evaluación al recibir un lote):**
+**Reglas: (evaluación al recibir un lote):**
 
-| Condición | Resultado |
-|:---:|:---:|
-| `tiempo-total < 32` **Y** `calidad >= calidad-final` | ✅ `exitosos + 1` |
-| `tiempo-total >= 32` **O** `calidad < calidad-final` | ❌ `fallidos + 1` |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Condición</th>
+      <th align="center">Resultado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">`tiempo-total < 32` **Y** `calidad >= calidad-final`</td>
+      <td align="center">✅ `exitosos + 1`</td>
+    </tr>
+    <tr>
+      <td align="center">`tiempo-total >= 32` **O** `calidad < calidad-final`</td>
+      <td align="center">❌ `fallidos + 1`</td>
+    </tr>
+  </tbody>
+</table>
+
 
 Tras la evaluación, el lote se elimina del sistema (`die`).
 
@@ -152,16 +214,58 @@ Tras la evaluación, el lote se elimina del sistema (`die`).
 
 Representa la unidad de leche en tránsito. Es el agente central de la simulación: nace en un productor y muere al llegar a una tienda o ser rechazado en el centro.
 
-| Variable | Valor inicial | Descripción |
-|:---|:---:|:---|
-| `calidad` | 95% | Porcentaje de calidad del producto |
-| `temperatura` | 4°C | Temperatura de conservación |
-| `tiempo-total` | 0 | Horas acumuladas desde la producción |
-| `tiempo-almacenado` | 0 | Horas acumuladas dentro del Centro |
-| `estado` | `"Creado"` | Estado actual del lote en la cadena |
-| `destino` | Centro | Nodo destino asignado |
-| `productor-origen` | — | Referencia al productor que lo generó |
-| `meta-almacenado` | 4–12 h | Tiempo aleatorio de permanencia en el Centro |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="left">Variable</th>
+      <th align="center">Valor inicial</th>
+      <th align="left">Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">`calidad`</td>
+      <td align="center">95%</td>
+      <td align="left">Porcentaje de calidad del producto</td>
+    </tr>
+    <tr>
+      <td align="left">`temperatura`</td>
+      <td align="center">4°C</td>
+      <td align="left">Temperatura de conservación</td>
+    </tr>
+    <tr>
+      <td align="left">`tiempo-total`</td>
+      <td align="center">0</td>
+      <td align="left">Horas acumuladas desde la producción</td>
+    </tr>
+    <tr>
+      <td align="left">`tiempo-almacenado`</td>
+      <td align="center">0</td>
+      <td align="left">Horas acumuladas dentro del Centro</td>
+    </tr>
+    <tr>
+      <td align="left">`estado`</td>
+      <td align="center">`"Creado"`</td>
+      <td align="left">Estado actual del lote en la cadena</td>
+    </tr>
+    <tr>
+      <td align="left">`destino`</td>
+      <td align="center">Centro</td>
+      <td align="left">Nodo destino asignado</td>
+    </tr>
+    <tr>
+      <td align="left">`productor-origen`</td>
+      <td align="center">—</td>
+      <td align="left">Referencia al productor que lo generó</td>
+    </tr>
+    <tr>
+      <td align="left">`meta-almacenado`</td>
+      <td align="center">4–12 h</td>
+      <td align="left">Tiempo aleatorio de permanencia en el Centro</td>
+    </tr>
+  </tbody>
+</table>
+
 
 **Estados posibles:** `"Creado"` → `"En Transito"` → `"En Centro"` → `"Despachado"` → `"En Transito"` → `"Entregado"` (o `"Rechazado"`)
 
@@ -176,18 +280,57 @@ Representa la unidad de leche en tránsito. Es el agente central de la simulaci�
 
 ## ⚙️ Parámetros Configurables (Sliders)
 
-| Parámetro | Descripción |
-|:---|:---|
-| `tiempo-maximo` | Duración total de la simulación en ticks (horas). Valor por defecto: **500** |
-| `degradacion-frio` | Tasa de degradación base durante el transporte refrigerado. Valor por defecto: **0.5** |
-| `temperatura-ambiente` | Temperatura ambiental exterior (°C). Valor por defecto: **25** |
-| `temperatura-ruta` | Temperatura del lote durante el trayecto (°C). Si supera 4°C, activa modo alerta. Valor por defecto: **2** |
-| `calidad-minima` | Umbral mínimo de calidad (%) para aceptar un lote en el Centro. Valor por defecto: **80** |
-| `velocidad-vehiculo` | Velocidad de desplazamiento de los camiones (unidades/tick). Valor por defecto: **1.5** |
-| `degradacion-alerta` | Degradación aplicada en modo alerta (temperatura > 4°C) |
-| `degradacion-almacen` | Degradación por hora durante el almacenamiento en el Centro |
-| `tiempo-almacen` | Tiempo de permanencia en el Centro (entre 4 y 12 horas, aleatorio por lote) |
-| `calidad-final` | Umbral mínimo de calidad (%) exigido en la tienda para contar como éxito |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="left">Parámetro</th>
+      <th align="left">Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">`tiempo-maximo`</td>
+      <td align="left">Duración total de la simulación en ticks (horas). Valor por defecto: **500**</td>
+    </tr>
+    <tr>
+      <td align="left">`degradacion-frio`</td>
+      <td align="left">Tasa de degradación base durante el transporte refrigerado. Valor por defecto: **0.5**</td>
+    </tr>
+    <tr>
+      <td align="left">`temperatura-ambiente`</td>
+      <td align="left">Temperatura ambiental exterior (°C). Valor por defecto: **25**</td>
+    </tr>
+    <tr>
+      <td align="left">`temperatura-ruta`</td>
+      <td align="left">Temperatura del lote durante el trayecto (°C). Si supera 4°C, activa modo alerta. Valor por defecto: **2**</td>
+    </tr>
+    <tr>
+      <td align="left">`calidad-minima`</td>
+      <td align="left">Umbral mínimo de calidad (%) para aceptar un lote en el Centro. Valor por defecto: **80**</td>
+    </tr>
+    <tr>
+      <td align="left">`velocidad-vehiculo`</td>
+      <td align="left">Velocidad de desplazamiento de los camiones (unidades/tick). Valor por defecto: **1.5**</td>
+    </tr>
+    <tr>
+      <td align="left">`degradacion-alerta`</td>
+      <td align="left">Degradación aplicada en modo alerta (temperatura > 4°C)</td>
+    </tr>
+    <tr>
+      <td align="left">`degradacion-almacen`</td>
+      <td align="left">Degradación por hora durante el almacenamiento en el Centro</td>
+    </tr>
+    <tr>
+      <td align="left">`tiempo-almacen`</td>
+      <td align="left">Tiempo de permanencia en el Centro (entre 4 y 12 horas, aleatorio por lote)</td>
+    </tr>
+    <tr>
+      <td align="left">`calidad-final`</td>
+      <td align="left">Umbral mínimo de calidad (%) exigido en la tienda para contar como éxito</td>
+    </tr>
+  </tbody>
+</table>
+
 
 > **Nota:** `tiempo-maximo`, `degradacion-frio`, `temperatura-ambiente`, `temperatura-ruta`, `calidad-minima` y `velocidad-vehiculo` tienen valores por defecto en el código y se sobreescriben automáticamente si se crean los sliders correspondientes en la interfaz de NetLogo.
 
@@ -195,27 +338,65 @@ Representa la unidad de leche en tránsito. Es el agente central de la simulaci�
 
 ## 📏 Métricas Globales (Monitores)
 
-| Variable | Descripción |
-|:---|:---|
-| `rechazados` | Lotes rechazados en el Distribuidor por baja calidad |
-| `fallidos` | Lotes que llegaron a la tienda fuera de tiempo o con calidad insuficiente |
-| `exitosos` | Lotes entregados correctamente (`tiempo < 32 h` y `calidad >= calidad-final`) |
-| `tiempo-global` | Tick actual (hora de simulación) |
-| `count-lotes` | Número de lotes activos en el sistema en cada momento |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="left">Variable</th>
+      <th align="left">Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">`rechazados`</td>
+      <td align="left">Lotes rechazados en el Distribuidor por baja calidad</td>
+    </tr>
+    <tr>
+      <td align="left">`fallidos`</td>
+      <td align="left">Lotes que llegaron a la tienda fuera de tiempo o con calidad insuficiente</td>
+    </tr>
+    <tr>
+      <td align="left">`exitosos`</td>
+      <td align="left">Lotes entregados correctamente (`tiempo < 32 h` y `calidad >= calidad-final`)</td>
+    </tr>
+    <tr>
+      <td align="left">`tiempo-global`</td>
+      <td align="left">Tick actual (hora de simulación)</td>
+    </tr>
+    <tr>
+      <td align="left">`count-lotes`</td>
+      <td align="left">Número de lotes activos en el sistema en cada momento</td>
+    </tr>
+  </tbody>
+</table>
+
 
 ---
 
 ## 📏 Criterios de Éxito y Fallo
 
-<div align="center">
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Resultado</th>
+      <th align="left">Condición</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">✅ **Éxito**</td>
+      <td align="left">`tiempo-total < 32 horas` **Y** `calidad final >= calidad-final`</td>
+    </tr>
+    <tr>
+      <td align="center">❌ **Fallo**</td>
+      <td align="left">`tiempo-total >= 32 horas` **O** `calidad final < calidad-final`</td>
+    </tr>
+    <tr>
+      <td align="center">🚫 **Rechazo**</td>
+      <td align="left">`calidad < calidad-minima` al llegar al Distribuidor</td>
+    </tr>
+  </tbody>
+</table>
 
-| Resultado | Condición |
-|:---:|:---|
-| ✅ **Éxito** | `tiempo-total < 32 horas` **Y** `calidad final >= calidad-final` |
-| ❌ **Fallo** | `tiempo-total >= 32 horas` **O** `calidad final < calidad-final` |
-| 🚫 **Rechazo** | `calidad < calidad-minima` al llegar al Distribuidor |
-
-</div>
 
 ---
 
@@ -241,16 +422,33 @@ Representa la unidad de leche en tránsito. Es el agente central de la simulaci�
 
 ## ⚙️ Tecnología y Herramientas
 
-<div align="center">
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Ítem</th>
+      <th align="center">Detalle</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">**Paradigma**</td>
+      <td align="center">Simulación Basada en Agentes (ABM)</td>
+    </tr>
+    <tr>
+      <td align="center">**Plataforma**</td>
+      <td align="center">NetLogo</td>
+    </tr>
+    <tr>
+      <td align="center">**Enfoque**</td>
+      <td align="center">MOBA (Multi-Object Based Architecture)</td>
+    </tr>
+    <tr>
+      <td align="center">**Metodología**</td>
+      <td align="center">Análisis y Diseño de Sistemas</td>
+    </tr>
+  </tbody>
+</table>
 
-| Ítem | Detalle |
-|:---:|:---:|
-| **Paradigma** | Simulación Basada en Agentes (ABM) |
-| **Plataforma** | NetLogo |
-| **Enfoque** | MOBA (Multi-Object Based Architecture) |
-| **Metodología** | Análisis y Diseño de Sistemas |
-
-</div>
 
 ---
 
@@ -293,14 +491,41 @@ AMUL_MOBA/
 
 Al finalizar la simulación se pueden extraer los siguientes indicadores:
 
-| Indicador | Descripción |
-|:---|:---|
-| ⏱️ Tiempo total de tránsito | Horas desde el productor hasta la tienda por lote |
-| 🧪 Calidad final del producto | Porcentaje al llegar a la tienda |
-| 🚫 Tasa de rechazo | Lotes rechazados en el Distribuidor sobre el total generado |
-| ✅ Tasa de éxito | Lotes exitosos sobre el total procesado |
-| ❌ Tasa de fallo | Lotes fallidos (tiempo o calidad) sobre el total entregado |
-| 🌡️ Puntos críticos de degradación | Tramos donde la calidad cae más según el modo de alerta |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="left">Indicador</th>
+      <th align="left">Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">⏱️ Tiempo total de tránsito</td>
+      <td align="left">Horas desde el productor hasta la tienda por lote</td>
+    </tr>
+    <tr>
+      <td align="left">🧪 Calidad final del producto</td>
+      <td align="left">Porcentaje al llegar a la tienda</td>
+    </tr>
+    <tr>
+      <td align="left">🚫 Tasa de rechazo</td>
+      <td align="left">Lotes rechazados en el Distribuidor sobre el total generado</td>
+    </tr>
+    <tr>
+      <td align="left">✅ Tasa de éxito</td>
+      <td align="left">Lotes exitosos sobre el total procesado</td>
+    </tr>
+    <tr>
+      <td align="left">❌ Tasa de fallo</td>
+      <td align="left">Lotes fallidos (tiempo o calidad) sobre el total entregado</td>
+    </tr>
+    <tr>
+      <td align="left">🌡️ Puntos críticos de degradación</td>
+      <td align="left">Tramos donde la calidad cae más según el modo de alerta</td>
+    </tr>
+  </tbody>
+</table>
+
 
 ---
 
