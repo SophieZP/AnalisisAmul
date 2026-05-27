@@ -311,6 +311,10 @@ Al finalizar la simulación se pueden extraer los siguientes indicadores:
 <p align="center">
   <img src="docs/diagramas/mermaid-diagram(1).png" width="600">
 </p>
+<h2>5. Prueba Ejecución NETLOGO</h2>
+<p align="center" >
+  <img src="docs/diagramas/Pruba de Funcionalidad.jpg" width="600>
+</p>
 
 ---
 
