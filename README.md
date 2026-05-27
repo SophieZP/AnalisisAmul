@@ -128,64 +128,137 @@ Nodo de distribución regional que asigna rutas hacia las tiendas finales.
 - Asigna rutas a Noida, Gurgaon y Faridabad según demanda.
 
 ---
-
 ### 4. 🏪 Agente Tienda Final
-Punto de consumo final. Agente "sumidero" donde termina el proceso y se miden los resultados.
+
+Punto de consumo final. Agente "sumidero" donde termina el proceso y se miden los resultados del sistema, tomando como referencia la calidad inicial definida por el productor y las condiciones mantenidas durante toda la cadena logística.
 
 **Estados:**
 
-| Estado | Descripción |
-|---|---|
-| `Esperando Stock` | Inventario bajo |
-| `Recibiendo` | Ingreso de producto y registro de métricas finales |
-| `Venta / Exhibición` | Producto disponible para el consumidor |
+| Estado               | Descripción                                                             |
+| -------------------- | ----------------------------------------------------------------------- |
+| `Esperando Stock`    | Inventario bajo o sin disponibilidad de producto                        |
+| `Recibiendo`         | Recepción del lote enviado por el distribuidor y validación de métricas |
+| `Venta / Exhibición` | Producto aprobado y disponible para el consumidor                       |
 
 **Transiciones:**
-- `Esperando Stock → Recibiendo`: Cuando llega el despacho del distribuidor.
-- `Recibiendo → Venta`: Tras verificar que el Tiempo Total < 32 horas.
+
+* `Esperando Stock → Recibiendo`: Cuando llega un vehículo con un lote proveniente del distribuidor.
+* `Recibiendo → Venta`: Cuando el lote cumple las condiciones mínimas de calidad y conservación.
+* `Recibiendo → Esperando Stock`: Si el lote es rechazado por deterioro o incumplimiento de tiempo.
 
 **Reglas:**
-- Calcula indicadores de éxito al recibir el producto.
-- Busca mantener una disponibilidad de inventario **superior al 95%**.
+
+* Verifica que el lote mantenga:
+
+  * `calidad >= 85`
+  * `temperatura <= 8°C`
+  * `tiempo-total < 32 horas`
+* Calcula indicadores finales del sistema:
+
+  * porcentaje de disponibilidad
+  * lotes aceptados/rechazados
+  * tiempo promedio de entrega
+  * pérdida de calidad acumulada
+* Mantiene una disponibilidad de inventario superior al **95%**.
+* El lote recibido conserva la información generada desde el productor:
+
+  * calidad inicial
+  * temperatura inicial
+  * tiempo acumulado
+  * historial de tránsito
 
 ---
 
 ### 5. 📦 Agente Lote
-Representa la unidad de leche que viaja a través de la cadena. No toma decisiones: es el objeto que los demás agentes crean, transportan y evalúan.
+
+Representa la unidad de leche que se desplaza a través de toda la cadena de suministro. Este agente no toma decisiones autónomas; funciona como la entidad transportada y evaluada por los demás agentes del sistema.
+
+El lote es creado inicialmente por el productor con condiciones óptimas:
+
+* `calidad = 95`
+* `temperatura = 4°C`
+
+A partir de ese momento, sus atributos cambian dependiendo:
+
+* del tiempo transcurrido,
+* las condiciones de transporte,
+* retrasos logísticos,
+* y fallos en refrigeración.
 
 **Atributos:**
 
-| Atributo | Descripción |
-|---|---|
-| `calidad` | Porcentaje de calidad del producto (inicia en 95%) |
-| `temperatura` | Temperatura actual del lote (inicia en 4°C) |
-| `tiempo-total` | Horas acumuladas desde la producción |
-| `estado` | Estado actual: en tránsito, aceptado, rechazado |
-| `destino` | Nodo destino asignado en la red |
+| Atributo       | Descripción                                      |
+| -------------- | ------------------------------------------------ |
+| `calidad`      | Porcentaje de calidad del producto               |
+| `temperatura`  | Temperatura actual del lote                      |
+| `tiempo-total` | Tiempo acumulado desde la producción             |
+| `estado`       | Estado actual: en tránsito, aceptado o rechazado |
+| `destino`      | Nodo destino asignado dentro de la red logística |
+
+**Comportamiento dentro del sistema:**
+
+* El productor crea el lote.
+* El vehículo lo transporta entre nodos.
+* Los centros de acopio y procesamiento evalúan sus condiciones.
+* El distribuidor decide su envío.
+* La tienda determina si el producto puede llegar al consumidor final.
+
+**Reglas de degradación:**
+
+* Si la temperatura supera el límite permitido:
+
+  * la calidad disminuye progresivamente.
+* Si el tiempo total excede las 32 horas:
+
+  * el lote puede ser rechazado automáticamente.
+* Cada transición entre agentes incrementa `tiempo-total`.
 
 ---
 
 ### 6. 🚐 Agente Vehículo
-Transporta los lotes entre nodos de la red. Su comportamiento está definido por su estado y el lote que carga.
+
+Transporta los lotes entre los diferentes nodos de la cadena logística. Su función es garantizar que las condiciones del lote permanezcan estables durante el recorrido, especialmente la temperatura y el tiempo de entrega.
+
+El vehículo interactúa directamente con los lotes creados por el productor y actualizados por cada agente de la red.
+
+**Estados:**
+
+| Estado         | Descripción                            |
+| -------------- | -------------------------------------- |
+| `inactivo`     | Disponible sin carga asignada          |
+| `en-recorrido` | Transportando un lote hacia un destino |
 
 **Atributos:**
 
-| Atributo | Descripción |
-|---|---|
-| `estado` | `inactivo` o `en-recorrido` |
-| `carga` | Referencia al lote que transporta |
-| `destino` | Nodo destino actual |
+| Atributo  | Descripción                     |
+| --------- | ------------------------------- |
+| `estado`  | Estado operativo del vehículo   |
+| `carga`   | Referencia al lote transportado |
+| `destino` | Nodo destino actual             |
 
-**Declaración en NetLogo:**
-```netlogo
-breed [lotes lote]
-lotes-own [ calidad temperatura tiempo-total estado destino ]
+**Reglas:**
 
-breed [vehiculos vehiculo]
-vehiculos-own [ estado carga destino ]
+* Solo puede transportar un lote a la vez.
+* Mientras el vehículo está en recorrido:
+
+  * aumenta `tiempo-total` del lote,
+  * puede modificar la temperatura dependiendo de fallos logísticos.
+* Si el tiempo de transporte es demasiado alto:
+
+  * la calidad del lote disminuye.
+* Al llegar al destino:
+
+  * entrega el lote,
+  * cambia a estado `inactivo`.
+
+**Relación con el lote:**
+
+* El vehículo nunca crea lotes.
+* Solo mueve y actualiza el estado del lote recibido desde otros agentes.
+* Mantiene la continuidad del flujo iniciado por el productor.
+
 ```
 
----
 
 ## 📏 Métricas de Éxito y Fallo
 
