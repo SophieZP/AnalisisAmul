@@ -1,22 +1,19 @@
 <div align="center">
 
-<img src="resources/imagenes/amul.png" width="140" alt="AMUL Logo"/>
+<img src="resources/imagenes/amul.png" width="100%" style="max-width: 800px;" alt="AMUL Header"/>
 
-# Simulación AMUL  
-## Optimización de la Cadena de Suministro Lácteo
-
-</div>
 # 🥛 Simulación AMUL — Optimización de Cadena de Suministro Lácteo
 
 **Proyecto Final · Análisis y Diseño de Sistemas**  
 Universidad Distrital Francisco José De Caldas · Mayo 2026
+</div>
 
-![NetLogo](https://img.shields.io/badge/Plataforma-NetLogo-4CAF50?style=flat-square)
-![ABM](https://img.shields.io/badge/Paradigma-ABM%20%2F%20MOBA-2196F3?style=flat-square)
-![Agentes](https://img.shields.io/badge/Agentes-6%20tipos-FF9800?style=flat-square)
-![Calidad](https://img.shields.io/badge/Calidad%20inicial-95%25-brightgreen?style=flat-square)
-![Tiempo](https://img.shields.io/badge/Tiempo%20límite-32%20horas-red?style=flat-square)
-
+<div align="center">
+  <img src="https://img.shields.io/badge/Plataforma-NetLogo-4CAF50?style=flat-square" alt="NetLogo"/>
+  <img src="https://img.shields.io/badge/Paradigma-ABM%20%2F%20MOBA-2196F3?style=flat-square" alt="ABM"/>
+  <img src="https://img.shields.io/badge/Agentes-6%20tipos-FF9800?style=flat-square" alt="Agentes"/>
+  <img src="https://img.shields.io/badge/Calidad%20inicial-95%25-brightgreen?style=flat-square" alt="Calidad"/>
+  <img src="https://img.shields.io/badge/Tiempo%20límite-32%20horas-red?style=flat-square" alt="Tiempo"/>
 </div>
 
 ---
@@ -39,15 +36,13 @@ Universidad Distrital Francisco José De Caldas · Mayo 2026
 
 ## 📌 Descripción del Proyecto
 
+<img align="right" src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=800&q=80" width="250" style="border-radius: 8px; margin-left: 15px; margin-bottom: 10px;" alt="Producción láctea rural"/>
+
 Este proyecto implementa una **simulación multi-agente (MOBA)** del proceso de transporte y distribución de leche dentro de la cadena de suministro de **AMUL**, una de las cooperativas lácteas más grandes del mundo, con sede en India.
 
 La simulación modela el recorrido del producto desde las zonas rurales de producción hasta las tiendas finales de consumo, monitoreando en tiempo real variables críticas como **temperatura**, **calidad del producto** y **tiempos de entrega**.
 
-<div align="center">
-<img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=800&q=80" width="75%" alt="Producción láctea rural"/>
-
-*Zonas de producción láctea — origen de la cadena de suministro*
-</div>
+<br style="clear: both;" />
 
 ---
 
@@ -69,19 +64,19 @@ Diseñar y ejecutar una simulación basada en agentes que permita identificar cu
 
 ## 🏗️ Arquitectura del Sistema
 
+<img align="right" src="https://images.unsplash.com/photo-1581091012184-7cd5ef15b8f5?w=800&q=80" width="250" style="border-radius: 8px; margin-left: 15px; margin-bottom: 10px;" alt="Transporte refrigerado de leche"/>
+
 El sistema está compuesto por **6 tipos de agentes** que interactúan en un mapa geográfico abstracto inspirado en la red logística real de AMUL en India.
 
 <div align="center">
 
-```
+```text
 🏡 Productores → 📦 Centros de Recolección → 🏭 Distribuidor Principal (Delhi) → 🏬 Distribuidores Locales → 🏪 Tiendas Finales
 ```
 
-<img src="https://images.unsplash.com/photo-1581091012184-7cd5ef15b8f5?w=800&q=80" width="75%" alt="Transporte refrigerado de leche"/>
-
-*Transporte refrigerado — pieza clave del mantenimiento de la cadena de frío*
-
 </div>
+
+<br style="clear: both;" />
 
 ### Relaciones principales
 
@@ -169,19 +164,13 @@ Nodo de distribución regional que asigna rutas hacia las tiendas finales.
 
 Punto de consumo final. Agente "sumidero" donde termina el proceso y se miden los resultados del sistema.
 
-<div align="center">
-
 | Estado | Descripción |
 |:---:|:---|
 | `Esperando Stock` | Inventario bajo o sin disponibilidad de producto |
 | `Recibiendo` | Recepción del lote y validación de métricas |
 | `Venta / Exhibición` | Producto aprobado y disponible para el consumidor |
 
-<img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=800&q=80" width="75%" alt="Centro de distribución láctea"/>
-
-*Centro de distribución — punto crítico de control de calidad*
-
-</div>
+<br style="clear: both;" />
 
 **Reglas:**
 - Verifica que el lote mantenga: `calidad >= 85`, `temperatura <= 8°C`, `tiempo-total < 32 horas`.
